@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আশুগঞ্জ সেবা</title>
+<meta name="claude:search" content="আশুগঞ্জ এলাকার সেবার মোবাইল ওয়েবপেজ। রক্তদাতা খোঁজা ও নিবন্ধনের অনুরোধ, জরুরি ফোন নম্বর এবং WhatsApp-এ অভিযোগ পাঠানোর ফর্ম আছে।">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#f3f7f6;--ink:#10282b;--card:#fff;--line:#c6d8d5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1c1e;--ink:#e8f3f1;--card:#142a2d;--line:#2b474a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1c1e;--ink:#e8f3f1;--card:#142a2d;--line:#2b474a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",sans-serif}
+header{background:#075e63;color:#ffd23f;text-align:center;padding:24px 16px;font:800 2rem "Baloo Da 2",sans-serif}
+main{max-width:480px;margin:auto;padding:0 16px 32px}
+h2{font:800 1.35rem "Baloo Da 2",sans-serif;margin:28px 0 8px}
+select,input,textarea,.btn{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:8px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:600;background:#075e63;color:#fff}
+.row{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:8px;color:inherit;text-decoration:none}
+.row b{white-space:nowrap}
+header p{font:400 1rem "Hind Siliguri",sans-serif;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:16px}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);border-bottom:4px solid #0a8a8f;border-radius:12px;color:inherit;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.3;padding:6px}
+.tile i{font-style:normal;font-size:2rem;margin-bottom:6px}
+section{display:none}section.on{display:block}
+.back{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:448px;margin:auto;padding:12px;text-align:center;border-radius:12px;background:#ffd23f;color:#10282b;font-weight:600;text-decoration:none;box-shadow:0 2px 8px #0006;z-index:5}
+section:not(#home){padding-bottom:70px}
+#bar{max-width:480px;margin:auto;padding:12px 16px 0}
+.note{border:2px solid #ffd23f;border-radius:12px;padding:10px;margin-top:10px}
+button.btn{cursor:pointer}
+</style>
+</head>
+<body>
+<header>আশুগঞ্জ সেবা<p>যে সেবা দরকার, সেই ঘরে চাপ দিন</p></header>
+<div id="bar"></div>
+<main>
+<section id="home"><div class="grid" id="grid"></div></section>
+<section id="blood"><a class="back" href="#home">‹ সব সেবা</a><h2>রক্তদাতা খুঁজুন</h2>
+<select id="group" aria-label="রক্তের গ্রুপ"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<div id="donors"></div><div class="addbox"></div>
+
+
+</section>
+<section id="emergency"><a class="back" href="#home">‹ সব সেবা</a><h2>জরুরি নম্বর</h2><div id="local"></div><div class="addbox"></div>
+
+<a class="row" target="_blank" href="tel:999">পুলিশ, অ্যাম্বুলেন্স, ফায়ার<b>999</b></a>
+<a class="row" target="_blank" href="tel:16163">ফায়ার সার্ভিস<b>16163</b></a>
+<a class="row" target="_blank" href="tel:16263">স্বাস্থ্য বাতায়ন<b>16263</b></a>
+<a class="row" target="_blank" href="tel:109">নারী ও শিশু সহায়তা<b>109</b></a>
+<a class="row" target="_blank" href="tel:333">সরকারি তথ্যসেবা<b>333</b></a>
+
+</section>
+<section id="complain"><a class="back" href="#home">‹ সব সেবা</a><h2>অভিযোগ বক্স</h2>
+<input id="who" placeholder="আপনার নাম" aria-label="আপনার নাম">
+<textarea id="msg" rows="4" placeholder="অভিযোগ লিখুন" aria-label="অভিযোগ"></textarea>
+<a class="btn" id="send" target="_blank" rel="noopener">WhatsApp-এ অভিযোগ পাঠান</a>
+<p id="note" role="alert"></p>
+</section>
+<section id="list"><a class="back" href="#home">‹ সব সেবা</a><h2 id="title"></h2><div id="people"></div><div class="addbox"></div></section>
+</main>
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+const {initializeApp}=await import(V+"app.js");
+const A=await import(V+"auth.js"),F=await import(V+"firestore.js");
+const app=initializeApp({apiKey:"AIzaSyAWb1-GUgw7zkcnAa61ai5ysa0G5gst_a8",authDomain:"ashugonjseba.firebaseapp.com",projectId:"ashugonjseba",storageBucket:"ashugonjseba.firebasestorage.app",messagingSenderId:"720196994871",appId:"1:720196994871:web:d902758ef3ef93ec6efcb2"});
+const auth=A.getAuth(app),db=F.getFirestore(app);
+const CATS=[["🩸","রক্তদাতা","blood"],["🚨","জরুরি নম্বর","emergency"],["🧱","রাজমিস্ত্রি"],["🪚","কাঠমিস্ত্রি"],["🎨","রং মিস্ত্রি"],["⚡","ইলেকট্রিক মিস্ত্রি"],["🚪","শাটার মিস্ত্রি"],["🚰","পানির লাইন মিস্ত্রি"],["🔥","ওয়েল্ডিং মিস্ত্রি"],["🔲","টাইলস মিস্ত্রি"],["❄️","ফ্রিজ ও এসি মিস্ত্রি"],["📺","টিভি মেকানিক"],["🏍️","মোটরসাইকেল মেকানিক"],["🛺","অটো ও ভ্যান ভাড়া"],["🚑","অ্যাম্বুলেন্স"],["🏥","হসপিটাল"],["📚","গৃহশিক্ষক"],["🏠","বাসা ভাড়া"],["📝","অভিযোগ বক্স","complain"]];
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const btn=(x,fn)=>{const b=el("button","btn",x);b.onclick=()=>Promise.resolve(fn()).catch(e=>alert("হয়নি: "+(e.code||e.message)));return b};
+let people=[],isAdmin=false,stop=null;
+const login=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider());
+$("grid").innerHTML=CATS.map(([i,n,p],x)=>`<a class="tile" href="#${p||"c"+x}"><i>${i}</i>${n}</a>`).join("");
+const current=()=>{const h=location.hash.slice(1);return h==="blood"?"রক্ত "+$("group").value:h==="emergency"?"জরুরি নম্বর":h[0]==="c"&&CATS[h.slice(1)]?CATS[h.slice(1)][1]:""};
+function fill(box,cat){
+box.textContent="";
+const l=people.filter(p=>p.cat===cat);
+if(!l.length)box.append(el("p","row","এখনো কোনো নম্বর যোগ হয়নি।"));
+for(const p of l){const a=el("a","row",p.name);a.href="tel:"+p.phone;a.append(el("b","",p.phone));box.append(a);
+if(isAdmin)box.append(btn("মুছে দিন: "+p.name,()=>confirm("মুছে দেবেন?")&&F.deleteDoc(F.doc(db,"people",p.id))))}}
+function lists(){const c=current(),h=location.hash.slice(1);
+if(h==="blood")fill($("donors"),c);else if(h==="emergency")fill($("local"),c);else if(c)fill($("people"),c)}
+function form(){
+document.querySelectorAll(".addbox").forEach(b=>b.textContent="");
+const c=current();if(!c)return;
+const box=document.querySelector("section.on .addbox");
+box.append(btn("নাম্বার অ্যাড করতে চাই",async()=>{
+if(!auth.currentUser)await login();
+box.textContent="";
+const n=el("input"),p=el("input"),m=el("p");n.placeholder="নাম";n.maxLength=60;p.placeholder="মোবাইল নম্বর (ইংরেজি সংখ্যায়)";p.type="tel";
+box.append(el("p","","নাম ও নম্বর সবাই দেখতে পাবে।"),n,p,btn("অনুরোধ পাঠান",async()=>{
+const name=n.value.trim(),phone=p.value.trim();
+if(!name||!/^\+?[0-9]{3,15}$/.test(phone)){m.textContent="নাম ও সঠিক নম্বর লিখুন।";return}
+await F.addDoc(F.collection(db,"requests"),{cat:current(),name,phone});
+box.textContent="অনুরোধ পাঠানো হয়েছে। অনুমোদনের পর দেখা যাবে।"}),m)}))}
+function route(){
+let h=location.hash.slice(1)||"home";const c=h[0]==="c"&&CATS[h.slice(1)];
+if(c){$("title").textContent=c[1];h="list"}
+document.querySelectorAll("section").forEach(x=>x.classList.toggle("on",x.id===h));
+if(!document.querySelector("section.on"))$("home").classList.add("on");
+lists();form();scrollTo(0,0)}
+onhashchange=route;
+$("group").onchange=()=>{lists();form()};
+F.onSnapshot(F.collection(db,"people"),s=>{people=s.docs.map(d=>({id:d.id,...d.data()}));lists()});
+A.onAuthStateChanged(auth,u=>{
+if(stop)stop();isAdmin=false;const bar=$("bar");bar.textContent="";
+if(!u){bar.append(btn("Gmail দিয়ে লগইন",login));lists();return}
+bar.append(btn("লগআউট ("+u.email+")",()=>A.signOut(auth)));
+const notes=el("div");bar.append(notes);
+stop=F.onSnapshot(F.collection(db,"requests"),s=>{
+isAdmin=true;notes.textContent="";notes.append(el("h2","","🔔 নতুন অনুরোধ ("+s.size+")"));
+s.forEach(d=>{const r=d.data(),card=el("div","note",r.cat+": "+r.name+", "+r.phone);
+card.append(btn("অনুমোদন",async()=>{const w=F.writeBatch(db);w.set(F.doc(db,"people",d.id),r);w.delete(d.ref);await w.commit()}),btn("বাতিল",()=>F.deleteDoc(d.ref)));notes.append(card)});
+lists()},()=>{})});
+route();
+</script>
+</body>
+</html>
