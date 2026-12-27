@@ -68,7 +68,7 @@ const {initializeApp}=await import(V+"app.js");
 const A=await import(V+"auth.js"),F=await import(V+"firestore.js");
 const app=initializeApp({apiKey:"AIzaSyAWb1-GUgw7zkcnAa61ai5ysa0G5gst_a8",authDomain:"ashugonjseba.firebaseapp.com",projectId:"ashugonjseba",storageBucket:"ashugonjseba.firebasestorage.app",messagingSenderId:"720196994871",appId:"1:720196994871:web:d902758ef3ef93ec6efcb2"});
 const auth=A.getAuth(app),db=F.getFirestore(app);
-const CATS=[["🩸","রক্তদাতা","blood"],["🚨","জরুরি নম্বর","emergency"],["🧱","রাজমিস্ত্রি"],["🪚","কাঠমিস্ত্রি"],["🎨","রং মিস্ত্রি"],["⚡","ইলেকট্রিক মিস্ত্রি"],["🚪","শাটার মিস্ত্রি"],["🚰","পানির লাইন মিস্ত্রি"],["🔥","ওয়েল্ডিং মিস্ত্রি"],["🔲","টাইলস মিস্ত্রি"],["❄️","ফ্রিজ ও এসি মিস্ত্রি"],["📺","টিভি মেকানিক"],["🏍️","মোটরসাইকেল মেকানিক"],["🛺","অটো ও ভ্যান ভাড়া"],["🚑","অ্যাম্বুলেন্স"],["🏥","হসপিটাল"],["📚","গৃহশিক্ষক"],["🏠","বাসা ভাড়া"],["📝","অভিযোগ বক্স","complain"]];
+const CATS=[["🩸","রক্তদাতা","blood"],["🚨","জরুরি নম্বর","emergency"],["🚑","অ্যাম্বুলেন্স"],["🏥","হসপিটাল"],["📚","গৃহশিক্ষক"],["🏠","বাসা ভাড়া"],["⚡","ইলেকট্রিক মিস্ত্রি"],["🚰","পানির লাইন মিস্ত্রি"],["🧱","রাজমিস্ত্রি"],["🪚","কাঠমিস্ত্রি"],["🎨","রং মিস্ত্রি"],["🔲","টাইলস মিস্ত্রি"],["🔥","ওয়েল্ডিং মিস্ত্রি"],["🚪","শাটার মিস্ত্রি"],["❄️","ফ্রিজ ও এসি মিস্ত্রি"],["📺","টিভি মেকানিক"],["🏍️","মোটরসাইকেল মেকানিক"],["🛺","অটো ও ভ্যান ভাড়া"],["📝","অভিযোগ বক্স","complain"]];
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const btn=(x,fn)=>{const b=el("button","btn",x);b.onclick=()=>Promise.resolve(fn()).catch(e=>alert("হয়নি: "+(e.code||e.message)));return b};
