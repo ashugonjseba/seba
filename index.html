@@ -32,6 +32,8 @@ section:not(#home){padding-bottom:70px}
 #bar{max-width:480px;margin:auto;padding:12px 16px 0}
 .note{border:2px solid #ffd23f;border-radius:12px;padding:10px;margin-top:10px}
 button.btn{cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;padding:10px 16px;font-size:1.7rem;box-shadow:0 2px 8px #0006}
+header p{font-size:.9rem}
 </style>
 </head>
 <body>
@@ -106,13 +108,15 @@ lists();form();scrollTo(0,0)}
 onhashchange=route;
 $("group").onchange=()=>{lists();form()};
 F.onSnapshot(F.collection(db,"people"),s=>{people=s.docs.map(d=>({id:d.id,...d.data()}));lists()});
+let taps=0;
+const showLogin=()=>{$("bar").textContent="";$("bar").append(btn("অ্যাডমিন লগইন",login))};
+document.querySelector("header").onclick=()=>{if(++taps>=5&&!auth.currentUser)showLogin()};
 A.onAuthStateChanged(auth,u=>{
 if(stop)stop();isAdmin=false;const bar=$("bar");bar.textContent="";
-if(!u){bar.append(btn("Gmail দিয়ে লগইন",login));lists();return}
-bar.append(btn("লগআউট ("+u.email+")",()=>A.signOut(auth)));
+if(!u){if(taps>=5)showLogin();lists();return}
 const notes=el("div");bar.append(notes);
 stop=F.onSnapshot(F.collection(db,"requests"),s=>{
-isAdmin=true;notes.textContent="";notes.append(el("h2","","🔔 নতুন অনুরোধ ("+s.size+")"));
+isAdmin=true;notes.textContent="";notes.append(btn("লগআউট ("+u.email+")",()=>A.signOut(auth)));notes.append(el("h2","","🔔 নতুন অনুরোধ ("+s.size+")"));
 s.forEach(d=>{const r=d.data(),card=el("div","note",r.cat+": "+r.name+", "+r.phone);
 card.append(btn("অনুমোদন",async()=>{const w=F.writeBatch(db);w.set(F.doc(db,"people",d.id),r);w.delete(d.ref);await w.commit()}),btn("বাতিল",()=>F.deleteDoc(d.ref)));notes.append(card)});
 lists()},()=>{})});
